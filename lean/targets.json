@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093702-BD87-DensityOfFactorialResiduesModuloPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941",
+      "source": {
+        "revision": "7617060db96921680f2f3e9668c18ffd5a149a8d",
+        "path": "README.md",
+        "sha256": "e7e66b48585a9cb0e8ad1487afbe10de200b08b47902572b6791c538527519e0",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and new problems and results in combinatorial number theory, section 9, printed p. 96, first full paragraph. Erdős Problem 478.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in the cited monograph. Cobeli and Zaharescu trace the same limit to R. Stauduhar. The Formal Conjectures Authors supplied the Lean statement. Grebennikov, Sagdeev, Semchankau and Vasilevskii, and subsequently Xiyu Hu, established lower bounds."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each prime $p$, let $S_p$ be the set of distinct residues modulo $p$ attained by the factorials $k!$ of integers $k$ with $1\\le k<p$. Does the proportion of residue classes in $S_p$ tend to $1-1/e$ as $p$ tends to infinity through the primes?\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ prime}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+          "title": "Stauduhar’s Conjecture on the Density of Factorial Residues Modulo Primes (Erdős Problem 478)",
+          "value": "Fixes the residue count and its normalization over the prime numbers so a proof or a disproof addresses the asymptotic question in the cited source."
+        },
+        "zh": {
+          "statement": "对每个素数 $p$，令 $S_p$ 为整数 $k$ 在 $1\\le k<p$ 时，阶乘 $k!$ 在模 $p$ 下取到的不同剩余类组成的集合。当 $p$ 沿素数趋于无穷时，$S_p$ 占全部剩余类的比例是否趋于 $1-1/e$？\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ 为素数}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+          "title": "模素数阶乘剩余类密度的斯陶杜哈尔猜想（Erdős 第 478 题）",
+          "value": "固定不同阶乘剩余类的计数、归一化分母和取极限的素数范围，使证明或否证直接回答出处中的渐近问题。"
+        }
+      }
+    }
+  }
 }
