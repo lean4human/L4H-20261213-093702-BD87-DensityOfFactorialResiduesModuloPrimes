@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941",
-      "source": {
-        "revision": "04506d2b129682e80df4757af6bf4789932bc0dd",
-        "path": "README.md",
-        "sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Old and new problems and results in combinatorial number theory, section 9, printed p. 96, first full paragraph. Erdős Problem 478.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in the cited monograph. Cobeli and Zaharescu trace the same limit to R. Stauduhar. The Formal Conjectures Authors supplied the Lean statement. Grebennikov, Sagdeev, Semchankau and Vasilevskii, and subsequently Xiyu Hu, established lower bounds."
-      },
       "reading": {
         "en": {
           "statement": "For each prime $p$, let $S_p$ be the set of distinct residues modulo $p$ attained by the factorials $k!$ of integers $k$ with $1\\le k<p$. Does the proportion of residue classes in $S_p$ tend to $1-1/e$ as $p$ tends to infinity through the primes?\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ prime}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
@@ -36,7 +23,44 @@
           "title": "模素数阶乘剩余类密度的斯陶杜哈尔猜想（Erdős 第 478 题）",
           "value": "固定不同阶乘剩余类的计数、归一化分母和取极限的素数范围，使证明或否证直接回答出处中的渐近问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "下标一和模数减一均包含，零和模数均排除。模二时仅有下标一，比例为二分之一。任何有限段的值都可由更大阈值避开。",
+        "correspondence": {
+          "conclusion": "将集合的基数转成实数后除以模数。要求所得比例沿素数趋于无穷时收敛到一减去自然对数底的倒数。",
+          "correspondence": "任取正实数误差，选出一个可依赖该误差的自然数阈值，所有达到该阈值的素数都要使比例与候选常数的绝对差严格小于误差。这等价于原文误差项沿素数趋零。",
+          "definitions": "从半开自然数区间中逐个取阶乘，取模得到各剩余类的标准代表元，取有限集像去掉重复余数后计算基数。",
+          "hypotheses": "模数只取素数。对每个模数，阶乘的下标是从一到模数减一的整数，全部是正自然数。",
+          "reviewer": "site-review-KeEFu6kvynT_KVXfhC034fN-jyMsEgGsoDw46WqH93Y",
+          "scope": "有且只有这一项极限需要决定。其否定要求固定同一个正误差，并在每一个阈值上或之后找到至少偏离该误差的素数。",
+          "source_statement": "Erdős 与 Graham 1980 年专著第 9 节印本第 96 页问，模素数的不同阶乘剩余类数除以模数，是否等于一减去自然对数底的倒数再加一个趋零项。"
+        },
+        "dependencies": "冻结文件只导入 Mathlib。命题依靠自然数阶乘和取模、有限集的半开区间和像、素数上的滤子和实数拓扑，以及实指数函数。",
+        "domains": "模数与阶乘下标用自然数表示，取模给出自然数余数。基数经自然数到实数的强制转换后才除以实数模数，极限也是实数。",
+        "evidence": {
+          "audit_sha256": "37c78ed239c2e0baad99ccd25d71769fef42003f09859f0efdfab0eb7ea7aa49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3713607b6bc85ace5984acecc5209a3551c85d53a5cf5f4ecf3d684eeade153"
+        },
+        "nonvacuity": "素数在自然数中无界，故每一个素数尾段都非空。每个这样的模数也都有下标一，模数作为分母严格为正。",
+        "preparer": "site-publication-04506d2b129682e80df4757af6bf4789932bc0dd",
+        "reviewer": "site-review-KeEFu6kvynT_KVXfhC034fN-jyMsEgGsoDw46WqH93Y",
+        "source_sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f",
+        "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Old and new problems and results in combinatorial number theory, section 9, printed p. 96, first full paragraph. Erdős Problem 478.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in the cited monograph. Cobeli and Zaharescu trace the same limit to R. Stauduhar. The Formal Conjectures Authors supplied the Lean statement. Grebennikov, Sagdeev, Semchankau and Vasilevskii, and subsequently Xiyu Hu, established lower bounds.",
+        "revision": "04506d2b129682e80df4757af6bf4789932bc0dd",
+        "sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f"
+      },
+      "state": "ready",
+      "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941"
     }
   }
 }

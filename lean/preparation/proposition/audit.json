@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "一和 p 减一是允许的端点，零和 p 被区间排除。模五时阶乘余数依次为一、二、一、四，故基数是三。",
+      "clause": "en-residues",
+      "conclusion": "同余的阶乘在 Finset.image 中合并，card 得到的就是不同剩余类数。显式实数转换只发生在对基数开始归一化时。",
+      "definitions": "对正模数取自然数余数。同余当且仅当标准余数相等，因此有限集的像与题面的不同剩余类集合等势。",
+      "dependencies": "Nat.factorial 和自然数取模给出映射，Finset.Ico 给出遍历范围，Finset.image 依照自然数相等去重。",
+      "hypotheses": "每个素数 p 至少为二。区间内的正整数都小于 p，阶乘的各个因子也都严格小于 p。",
+      "nonvacuity": "素数至少为二，所以下标一总在区间内，并产生余数一。分子来自一个非空有限集。",
+      "quantifiers": "先固定任意素数模数 p，再对由该 p 决定的整个半开下标区间取像。每个下标都给出一个余数。",
+      "scope_and_credit": "该句对应 1980 年专著印本第 96 页首个完整段落对集合的定义。Cobeli 与 Zaharescu 猜想 1 按同样的下标列出阶乘。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模二时上下两个有效端点都为一，像集只包含一。模五时一阶乘和三阶乘同余，二者只占一个类。",
+      "clause": "zh-residues",
+      "conclusion": "每一种出现过的余数贡献一个元素。像集的基数给出中文比例的分子，阶乘在同一类内出现的次数不另计。",
+      "definitions": "「不同剩余类」用自然数余数代表，等值的余数在像集合中存一次。中文与英文的集合定义一致。",
+      "dependencies": "自然数算术用于阶乘及余数，有限集像与基数用于去重和计数。定义未引入额外的整除条件。",
+      "hypotheses": "不等式给出的下标全是正整数，换成自然数不损失下标。模数是素数，所以其剩余类标准代表元为零到 p 减一。",
+      "nonvacuity": "每个合格输入都允许一阶乘。这保证所述不同剩余类集合至少有一个元素，且有限计数有实际对象。",
+      "quantifiers": "中文的「对每个素数」限定外层模数，内层阶乘下标的严格上界是本次选定的模数，所有符合范围的下标均参与取像。",
+      "scope_and_credit": "译文完整保留专著的集合定义。Hu 的固定预印本第 1 节对同一集合使用另一个字母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p 等于二时区间仍包含一。下标 p 本身被排除，因此不会把 p 阶乘产生的零余数计入集合。",
+      "clause": "en-assumptions",
+      "conclusion": "每个模数只得到一个去重后的计数。该计数以实数除以 p 后与由 e 固定的候选极限比较。",
+      "definitions": "半开区间一至 p 对自然数等同于题面含两个端点的一至 p 减一。Real.exp 1 是自然对数的底。",
+      "dependencies": "使用 Mathlib 的自然数区间、素数谓词和 Real.exp 表达三项定义。基数去重依赖有限集像。",
+      "hypotheses": "原问只以素性限制变化的模数，且下标范围依赖模数。Lean 的主滤子和有限集区间分别落实这两处条件。",
+      "nonvacuity": "每个素数模数都有至少一个阶乘下标可供计数，且素数无界，故限制后仍有可以求极限的任意远输入。",
+      "quantifiers": "素性约束作用于变化中的 p。对每个 p 枚举有限多个 k。常数 e 的含义固定，既不随 p 也不随 k 改变。",
+      "scope_and_credit": "这些句子把专著给出的素数条件和下标范围写为独立假设，并解释原问常数采用的标准记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小素数 p 等于二时有效端点重合，两个端点并不会重复计数。一阶乘模二给出的唯一类产生二分之一的比例。",
+      "clause": "zh-assumptions",
+      "conclusion": "这些条件共同确定每个 p 的不同类数和收敛的候选常数。采用所有 p 个剩余类为比例分母。",
+      "definitions": "中文从一到 p 减一含端点，在 Lean 中以 Finset.Ico 1 p 表达。像集按相等合并余数，实指数提供常数 e。",
+      "dependencies": "Lean 以自然数素性、自然数有限集和实指数函数解释各项假设。模数与基数在形成比值时进入实数域。",
+      "hypotheses": "素性属于模数的约束。下标条件只要求指定整数区间，其中的每个整数均可表示成自然数。",
+      "nonvacuity": "即便最小合格模数也具有非空的下标区间。对任意自然数阈值，存在大于阈值的素数模数。",
+      "quantifiers": "所有足够大的素数仍参与极限。对其中每一个素数，全部合格下标参与取像。自然对数底在两层变量之外固定。",
+      "scope_and_credit": "中文假设与同版英文假设一致，具体化了 Erdős 与 Graham 刊载的素数和阶乘下标范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模二等任意固定素数可被更大的阈值越过，因此单个偏离值不足以否证极限。素数条件也保证分母不会为零。",
+      "clause": "en-limit",
+      "conclusion": "肯定方向要求整个素数滤子收敛到所给常数。否定方向只须固定一个正容差并在每个阈值之后找到至少偏离该容差的素数。",
+      "definitions": "Filter.atTop 与素数集合的主滤子取下确界，基本集合是达到阈值的素数。nhds 使用实数邻域定义收敛。",
+      "dependencies": "依靠 Mathlib 的滤子极限、自然数素性、实数除法和实指数函数。概率启发和现有下界均不作为 Lean 前提。",
+      "hypotheses": "输入参数是自然数，约束是素性与趋于无穷。基数先转成实数，再除以模数，分母计入所有剩余类。",
+      "nonvacuity": "素数无上界保证尾段与素数集合的交始终非空。滤子不是底滤子，收敛对任意正容差均有实际约束。",
+      "quantifiers": "先任取正实数容差，再选自然数阈值。其后所有达到阈值的素数均须使比例与候选常数的绝对差严格小于容差。",
+      "scope_and_credit": "原书的趋零误差与 Bloom 索引的正系数渐近等价都对应这一极限。现有平方根和八除十五次幂下界仅控制规模。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模五给出五分之三，具体比值可与候选极限不同。只有无界的偏离素数才可能以一个固定正容差推翻它。",
+      "clause": "zh-limit",
+      "conclusion": "两行极限下标共同约束 p 的取值。等式询问同一比例是否趋于一减自然对数底的倒数，与 Lean 的正向命题一致。",
+      "definitions": "中文公式的分子是不同剩余类集合的基数，分母是全部剩余类的个数 p。目标邻域的中心用 Real.exp 1 写出。",
+      "dependencies": "Mathlib 的自然数尾段、素数主滤子和实数拓扑给出收敛定义。指定 KaTeX 的渲染确认两层下标及两处分式。",
+      "hypotheses": "沿无界素数尾段取极限。由于每个素数的数值至少为二，所用任何实数分母都严格为正。",
+      "nonvacuity": "无论容差导致阈值选得多大，总有素数继续参与比较。实数极限的候选常数处于零与一之间。",
+      "quantifiers": "中文的「沿素数」是所有足够大的素数。否证的量词反转次序是先固定正容差，再对任意阈值给出一个达到阈值的偏离素数。",
+      "scope_and_credit": "Cobeli 与 Zaharescu 的猜想 1 同原问等价。其猜想 2 进一步要求各个固定出现次数的比例，原问只对应零次出现比例的补集。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3713607b6bc85ace5984acecc5209a3551c85d53a5cf5f4ecf3d684eeade153",
+  "repository": "lean4human/L4H-20261213-093702-BD87-DensityOfFactorialResiduesModuloPrimes",
+  "reviewer_operation": "site-review-KeEFu6kvynT_KVXfhC034fN-jyMsEgGsoDw46WqH93Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定专著段落给出了模数的素性、全部阶乘下标的范围、不同剩余类的计数和用模数归一化的极限。两种题面与 Lean 保留所有这些约束。证明收敛给出肯定答案。用一个固定正容差和任意阈值之后的偏离素数否定收敛，给出否定答案。社会主义素数的极端个数和各类出现次数分布各有进一步的量词。",
+  "source_digest": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f",
+  "target_id": "proposition"
+}

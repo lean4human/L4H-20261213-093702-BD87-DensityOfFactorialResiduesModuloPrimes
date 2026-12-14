@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each prime $p$, let $S_p$ be the set of distinct residues modulo $p$ attained by the factorials $k!$ of integers $k$ with $1\\le k<p$.",
+      "id": "en-residues",
+      "lean_fragment": "(((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个素数 $p$，令 $S_p$ 为整数 $k$ 在 $1\\le k<p$ 时，阶乘 $k!$ 在模 $p$ 下取到的不同剩余类组成的集合。",
+      "id": "zh-residues",
+      "lean_fragment": "(((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modulus $p$ runs through the prime numbers. The factorial index $k$ runs over the integers from $1$ to $p-1$, inclusive. Each residue class is counted once and $e$ is the base of the natural logarithm.",
+      "id": "en-assumptions",
+      "lean_fragment": "Filter.Tendsto\n  (fun p : ℕ =>\n    (((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p)\n  (Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime})\n  (nhds (1 - 1 / Real.exp 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "模数 $p$ 遍历素数。阶乘下标 $k$ 遍历从 $1$ 到 $p-1$ 的整数，包含两个端点。每个剩余类只计一次，$e$ 为自然对数的底。",
+      "id": "zh-assumptions",
+      "lean_fragment": "Filter.Tendsto\n  (fun p : ℕ =>\n    (((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p)\n  (Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime})\n  (nhds (1 - 1 / Real.exp 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the proportion of residue classes in $S_p$ tend to $1-1/e$ as $p$ tends to infinity through the primes?\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ prime}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+      "id": "en-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun p : ℕ =>\n    (((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p)\n  (Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime})\n  (nhds (1 - 1 / Real.exp 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $p$ 沿素数趋于无穷时，$S_p$ 占全部剩余类的比例是否趋于 $1-1/e$？\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ 为素数}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+      "id": "zh-limit",
+      "lean_fragment": "Filter.Tendsto\n  (fun p : ℕ =>\n    (((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p)\n  (Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime})\n  (nhds (1 - 1 / Real.exp 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04506d2b129682e80df4757af6bf4789932bc0dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition counts each attained residue class once, divides by the prime modulus in the real numbers, and fixes the limit along all primes. A proof or a disproof of this proposition directly answers the question.",
+      "credit": "Erdős and Graham record the question in their 1980 monograph. Cobeli and Zaharescu attribute the conjecture to R. Stauduhar and trace it to the 1963 Boulder conference proceedings. The Formal Conjectures Authors supplied the Lean formulation. Grebennikov, Sagdeev, Semchankau and Vasilevskii, and later Xiyu Hu, obtained lower bounds.",
+      "motivation": "The proportion of residue classes reached by factorials tests whether the factorial sequence follows the coverage predicted by a random sampling model at large prime moduli.",
+      "statement": "For each prime $p$, let $S_p$ be the set of distinct residues modulo $p$ attained by the factorials $k!$ of integers $k$ with $1\\le k<p$. Does the proportion of residue classes in $S_p$ tend to $1-1/e$ as $p$ tends to infinity through the primes?\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ prime}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+      "title": "Stauduhar’s Conjecture on the Density of Factorial Residues Modulo Primes (Erdős Problem 478)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题对取到的每个剩余类计数一次，在实数中除以模数，并固定沿全部素数的极限。证明该命题或其否定即可回答原问。",
+      "credit": "Erdős 和 Graham 在 1980 年专著中载录此问。Cobeli 和 Zaharescu 将猜想归于 R. Stauduhar，并追溯到 1963 年 Boulder 数论会议论文集。Formal Conjectures 作者提供了 Lean 表述。Grebennikov 等四位作者及后来的 Xiyu Hu 给出了下界。",
+      "motivation": "统计模大素数时阶乘能取到多少个不同的剩余类，可以检验其覆盖比例是否符合随机取值模型的预期。",
+      "statement": "对每个素数 $p$，令 $S_p$ 为整数 $k$ 在 $1\\le k<p$ 时，阶乘 $k!$ 在模 $p$ 下取到的不同剩余类组成的集合。当 $p$ 沿素数趋于无穷时，$S_p$ 占全部剩余类的比例是否趋于 $1-1/e$？\n\n$$\\lim_{\\substack{p\\to\\infty\\\\p\\text{ 为素数}}}\\frac{|S_p|}{p}=1-\\frac1e.$$",
+      "title": "模素数阶乘剩余类密度的斯陶杜哈尔猜想（Erdős 第 478 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093702-BD87-DensityOfFactorialResiduesModuloPrimes",
+  "review_scope": {
+    "boundary_cases": "下标一和模数减一均包含，零和模数均排除。模二时仅有下标一，比例为二分之一。任何有限段的值都可由更大阈值避开。",
+    "correspondence": {
+      "conclusion": "将集合的基数转成实数后除以模数。要求所得比例沿素数趋于无穷时收敛到一减去自然对数底的倒数。",
+      "correspondence": "任取正实数误差，选出一个可依赖该误差的自然数阈值，所有达到该阈值的素数都要使比例与候选常数的绝对差严格小于误差。这等价于原文误差项沿素数趋零。",
+      "definitions": "从半开自然数区间中逐个取阶乘，取模得到各剩余类的标准代表元，取有限集像去掉重复余数后计算基数。",
+      "hypotheses": "模数只取素数。对每个模数，阶乘的下标是从一到模数减一的整数，全部是正自然数。",
+      "reviewer": "site-review-KeEFu6kvynT_KVXfhC034fN-jyMsEgGsoDw46WqH93Y",
+      "scope": "有且只有这一项极限需要决定。其否定要求固定同一个正误差，并在每一个阈值上或之后找到至少偏离该误差的素数。",
+      "source_statement": "Erdős 与 Graham 1980 年专著第 9 节印本第 96 页问，模素数的不同阶乘剩余类数除以模数，是否等于一减去自然对数底的倒数再加一个趋零项。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。命题依靠自然数阶乘和取模、有限集的半开区间和像、素数上的滤子和实数拓扑，以及实指数函数。",
+    "domains": "模数与阶乘下标用自然数表示，取模给出自然数余数。基数经自然数到实数的强制转换后才除以实数模数，极限也是实数。",
+    "nonvacuity": "素数在自然数中无界，故每一个素数尾段都非空。每个这样的模数也都有下标一，模数作为分母严格为正。",
+    "preparer": "site-publication-04506d2b129682e80df4757af6bf4789932bc0dd",
+    "reviewer": "site-review-KeEFu6kvynT_KVXfhC034fN-jyMsEgGsoDw46WqH93Y",
+    "source_sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f",
+    "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Old and new problems and results in combinatorial number theory, section 9, printed p. 96, first full paragraph. Erdős Problem 478.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in the cited monograph. Cobeli and Zaharescu trace the same limit to R. Stauduhar. The Formal Conjectures Authors supplied the Lean statement. Grebennikov, Sagdeev, Semchankau and Vasilevskii, and subsequently Xiyu Hu, established lower bounds.",
+    "revision": "04506d2b129682e80df4757af6bf4789932bc0dd",
+    "sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f"
+  },
+  "source_digest": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f",
+  "sources": {
+    "README.md": {
+      "sha256": "fb7907c838d0489d212d59df8e9a8e21d7867a0d1edbb23e84aa09bbc50ad34f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nFilter.Tendsto\n  (fun p : ℕ =>\n    (((Finset.Ico 1 p).image (fun k => Nat.factorial k % p)).card : ℝ) / p)\n  (Filter.atTop ⊓ Filter.principal {p : ℕ | p.Prime})\n  (nhds (1 - 1 / Real.exp 1))\n)\n",
+    "state": "preparing",
+    "target_digest": "5225c8f6e871bd065cffa37246373e158d92b27f745b0c67d3a14355b1479941"
+  },
+  "target_id": "proposition"
+}
